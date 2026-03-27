@@ -134,7 +134,7 @@ export const HealthReportCalculator: React.FC = () => {
             animate={{ opacity: 1, height: 'auto', y: 0 }}
             exit={{ opacity: 0, height: 0, y: -20 }}
             transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
+            className="overflow-hidden p-3 -m-3"
           >
             <div className="bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] p-6 lg:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] ring-1 ring-gray-900/5 relative z-10 grid lg:grid-cols-2 gap-8 lg:gap-12">
               

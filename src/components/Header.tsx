@@ -11,7 +11,7 @@ export const Header: React.FC = () => {
         transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         className="flex flex-col items-center gap-4"
       >
-        <div className="w-16 h-16 bg-white shadow-sm rounded-2xl flex items-center justify-center border border-gray-100/60 ring-1 ring-black/5">
+        <div className="w-16 h-16 bg-white border border-white rounded-2xl flex items-center justify-center shadow-[0_8px_30px_rgb(0,0,0,0.04)] ring-1 ring-gray-900/5">
           <Heart className="w-8 h-8 text-accent" strokeWidth={2.5} />
         </div>
         <div>
