@@ -82,7 +82,7 @@ export const HealthReportCalculator: React.FC = () => {
           )}
         </AnimatePresence>
         
-        <div className="relative z-40 flex flex-col items-center w-full sm:w-auto" ref={calendarRef}>
+        <div className="relative z-40 flex flex-col items-center w-full" ref={calendarRef}>
           <button
             onClick={() => {
               const newState = !isCalendarOpen;
@@ -108,7 +108,7 @@ export const HealthReportCalculator: React.FC = () => {
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="absolute top-[calc(100%+12px)] left-1/2 -translate-x-1/2 bg-white p-4 sm:p-5 rounded-3xl shadow-2xl border border-gray-100 z-50 origin-top flex justify-center min-w-max"
+                  className="absolute top-[calc(100%+12px)] inset-x-0 mx-auto w-max max-w-[90vw] sm:max-w-none bg-white p-4 sm:p-5 rounded-3xl shadow-2xl border border-gray-100 z-50 origin-top flex justify-center overflow-x-auto"
               >
                 <DayPicker
                   mode="single"
