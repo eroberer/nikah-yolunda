@@ -26,7 +26,7 @@ export const HealthReportCalculator: React.FC = () => {
       setWeddingDate(startOfDay(date));
       setIsCalendarOpen(false);
       setTimeout(() => {
-        resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 150);
     } else {
       setWeddingDate(undefined);
@@ -138,38 +138,8 @@ export const HealthReportCalculator: React.FC = () => {
           >
             <div className="bg-white/70 backdrop-blur-xl border border-white rounded-[2rem] p-6 lg:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] ring-1 ring-gray-900/5 relative z-10 grid lg:grid-cols-2 gap-8 lg:gap-12">
               
-              {/* Result Calendar View */}
-              <div className="flex flex-col items-center">
-                <p className="text-sm font-medium text-gray-500 mb-4 self-start lg:self-center text-center">
-                  Geçerli Rapor Tarih Aralığı
-                </p>
-                <div className="bg-white p-2 sm:p-4 rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex justify-center opacity-95">
-                  <DayPicker
-                    key={weddingDate.getTime()}
-                    mode="single"
-                    selected={weddingDate}
-                    defaultMonth={initialResultMonth}
-                    locale={tr}
-                    showOutsideDays
-                    className="font-sans"
-                    modifiers={
-                      range ? {
-                        validRange: [{ from: range.earliestDate, to: weddingDate }],
-                        earliestDate: range.earliestDate,
-                        today: today
-                      } : {}
-                    }
-                    modifiersClassNames={{
-                      validRange: 'bg-accent/10 text-accent-dark font-medium',
-                      earliestDate: 'bg-emerald-600 text-white font-bold rounded-full relative z-10 hover:bg-emerald-700',
-                      today: 'text-accent font-bold ring-2 ring-accent ring-inset rounded-full'
-                    }}
-                  />
-                </div>
-              </div>
-
               {/* Result Texts */}
-              <div className="flex border-t border-gray-100 lg:border-t-0 pt-6 lg:pt-0 lg:border-l lg:pl-12 flex-col justify-center space-y-6">
+              <div className="flex flex-col justify-center space-y-6">
                 <div>
                   <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">
                     En Erken Rapor Tarihi
@@ -210,6 +180,36 @@ export const HealthReportCalculator: React.FC = () => {
                         : 'Nikah tarihinize 180 günden fazla zaman var. Takvime kaydedin ve raporunuzu yeşil ile işaretli tarihlerde alın.'}
                     </p>
                   </div>
+                </div>
+              </div>
+
+              {/* Result Calendar View */}
+              <div className="flex flex-col items-center border-t border-gray-100 lg:border-t-0 pt-6 lg:pt-0 lg:border-l lg:pl-12">
+                <p className="text-sm font-medium text-gray-500 mb-4 self-start lg:self-center text-center">
+                  Geçerli Rapor Tarih Aralığı
+                </p>
+                <div className="bg-white p-2 sm:p-4 rounded-3xl border border-gray-100 shadow-sm overflow-hidden flex justify-center opacity-95">
+                  <DayPicker
+                    key={weddingDate.getTime()}
+                    mode="single"
+                    selected={weddingDate}
+                    defaultMonth={initialResultMonth}
+                    locale={tr}
+                    showOutsideDays
+                    className="font-sans"
+                    modifiers={
+                      range ? {
+                        validRange: [{ from: range.earliestDate, to: weddingDate }],
+                        earliestDate: range.earliestDate,
+                        today: today
+                      } : {}
+                    }
+                    modifiersClassNames={{
+                      validRange: 'bg-accent/10 text-accent-dark font-medium',
+                      earliestDate: 'bg-emerald-600 text-white font-bold rounded-full relative z-10 hover:bg-emerald-700',
+                      today: 'text-accent font-bold ring-2 ring-accent ring-inset rounded-full'
+                    }}
+                  />
                 </div>
               </div>
 
