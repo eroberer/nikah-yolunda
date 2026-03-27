@@ -89,7 +89,7 @@ export const HealthReportCalculator: React.FC = () => {
               setIsCalendarOpen(newState);
               if (newState) {
                 setTimeout(() => {
-                  calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                  calendarRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }, 150);
               }
             }}
