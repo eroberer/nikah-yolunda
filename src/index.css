@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "react-day-picker/style.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-gray-800 bg-gray-50/50 min-h-screen selection:bg-accent selection:text-white;
+  }
+}
+
+.rdp {
+  --rdp-color-accent: #10b981;
+  --rdp-color-accent-dark: #059669;
+  --rdp-color-focus-border: #10b981;
+  margin: 0;
+}
