@@ -184,7 +184,8 @@ export const HealthReportCalculator: React.FC = () => {
               </div>
 
               {/* Result Calendar View */}
-              <div className="flex flex-col items-center border-t border-gray-100 lg:border-t-0 pt-6 lg:pt-0 lg:border-l lg:pl-12">
+              <div className="flex flex-col items-center lg:border-l lg:border-gray-100 lg:pl-12">
+                <hr className="w-full border-t border-gray-100 mb-6 lg:hidden" />
                 <p className="text-sm font-medium text-gray-500 mb-4 self-start lg:self-center text-center">
                   Geçerli Rapor Tarih Aralığı
                 </p>
