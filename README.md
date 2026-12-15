@@ -2,7 +2,7 @@
 
 İstanbul'da evlenecek çiftler için nikah hazırlık rehberi: sağlık raporu geçerlilik hesaplayıcı (180 gün kuralı), 39 ilçe için nikah randevusu rehberi ve gerekli belgeler listesi.
 
-🔗 **Canlı:** [nikah-yolunda.vercel.app](https://nikah-yolunda.vercel.app)
+🔗 **Canlı:** [eroberer.github.io/nikah-yolunda](https://eroberer.github.io/nikah-yolunda/)
 
 ## Özellikler
 
@@ -38,7 +38,7 @@ Nikah başvurusu için istenen belgelerin listesi:
 - [Framer Motion](https://motion.dev) (animasyonlar)
 - [react-day-picker](https://daypicker.dev) + [date-fns](https://date-fns.org) (takvim ve tarih hesapları)
 - [Lucide](https://lucide.dev) (ikonlar)
-- [Vercel](https://vercel.com) (yayın ve analitik)
+- [GitHub Pages](https://pages.github.com) (yayın; `main`'e her push'ta GitHub Actions ile otomatik derlenip yayınlanır)
 
 ## Yerel Geliştirme
 
