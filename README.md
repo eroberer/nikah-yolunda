@@ -1,73 +1,66 @@
-# React + TypeScript + Vite
+# Nikah Yolunda 💍
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+İstanbul'da evlenecek çiftler için nikah hazırlık rehberi: sağlık raporu geçerlilik hesaplayıcı (180 gün kuralı), 39 ilçe için nikah randevusu rehberi ve gerekli belgeler listesi.
 
-Currently, two official plugins are available:
+🔗 **Canlı:** [nikah-yolunda.vercel.app](https://nikah-yolunda.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Özellikler
 
-## React Compiler
+### 🩺 Sağlık Raporu Geçerlilik Hesaplayıcı
+Evlilik sağlık raporları **180 gün (6 ay)** geçerlidir. Takvimden nikah tarihinizi seçin, uygulama size:
+- Raporu alabileceğiniz **en erken tarihi**,
+- Bugün rapor alıp alamayacağınızı,
+- Rapor alma döneminin başlamasına **kaç gün kaldığını**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+gösterir. Bu tarihten önce alınan raporlar nikah gününde geçersiz sayılır.
 
-## Expanding the ESLint configuration
+### 📍 Randevu Rehberi (39 İlçe)
+İstanbul'un 39 ilçesinin her biri için nikah başvurusu randevusunun nereden alındığını gösterir:
+- **e-Devlet** üzerinden randevu veren ilçeler
+- **Belediyenin kendi sitesi** veya çağrı merkezi üzerinden randevu veren ilçeler
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+İlçeyi seçtiğinizde ilgili randevu sayfasına tek tıkla gidebilirsiniz.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 📄 Gerekli Belgeler
+Nikah başvurusu için istenen belgelerin listesi:
+- Nüfus cüzdanı aslı ve fotokopisi
+- Vesikalık fotoğraf (4 veya 6 adet)
+- Evlenme sağlık raporu
+- Evlenme cüzdanı ücreti makbuzu
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+> ℹ️ Belge ve randevu koşulları belediyeye göre değişebilir; başvurmadan önce ilgili belediyeden teyit etmenizi öneririz.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Teknolojiler
+
+- [React 19](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
+- [Vite](https://vite.dev)
+- [Tailwind CSS](https://tailwindcss.com)
+- [Framer Motion](https://motion.dev) (animasyonlar)
+- [react-day-picker](https://daypicker.dev) + [date-fns](https://date-fns.org) (takvim ve tarih hesapları)
+- [Lucide](https://lucide.dev) (ikonlar)
+- [Vercel](https://vercel.com) (yayın ve analitik)
+
+## Yerel Geliştirme
+
+```bash
+npm install
+npm run dev      # geliştirme sunucusu
+npm run build    # üretim derlemesi (dist/)
+npm run preview  # derlemeyi önizle
+npm run lint     # ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Proje Yapısı
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── components/
+│   ├── Header.tsx
+│   ├── HealthReportCalculator.tsx   # 180 gün hesaplayıcı
+│   ├── DistrictGuide.tsx            # ilçe randevu rehberi
+│   └── RequiredDocs.tsx             # gerekli belgeler
+└── utils/
+    └── districts.ts                 # ilçe listesi ve randevu bağlantıları
+```
+
+İlçe bilgisi eklemek veya güncellemek için `src/utils/districts.ts` dosyasını düzenleyin.
